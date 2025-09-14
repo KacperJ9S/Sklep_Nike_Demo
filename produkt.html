@@ -1,0 +1,94 @@
+<!-- produkt.html -->
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Szczegóły produktu</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#f5f5f5; margin:0; padding:20px; }
+  .container { max-width:800px; margin:auto; background:#fff; padding:20px; border-radius:12px; }
+  h1 { margin-top:0; }
+  .price { font-size:20px; font-weight:bold; color:green; }
+  table { border-collapse:collapse; width:100%; margin-top:20px; }
+  th, td { border:1px solid #ddd; padding:8px; text-align:center; }
+  th { background:#eee; }
+  .btn { display:inline-block; padding:10px 20px; border-radius:6px; background:black; color:white; text-decoration:none; margin-top:12px; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="prodName"></h1>
+    <p id="prodDesc"></p>
+    <p class="price" id="prodPrice"></p>
+
+    <h3>Tabela rozmiarów</h3>
+    <table id="sizeTable"></table>
+
+    <a href="sklep-internetowy.html" class="btn">← Wróć do sklepu</a>
+  </div>
+
+<script>
+// przykładowe dane produktów
+const products = {
+  "Air Max": {
+    desc: "Buty do biegania Nike Air Max – amortyzacja i styl.",
+    price: "499 PLN",
+    sizes: [["40","25"],["41","26"],["42","26.5"],["43","27.5"]],
+    headers:["EU","Wkładka (cm)"]
+  },
+  "Air Force 1": {
+    desc: "Klasyczne sneakersy od Nike – ikona od 1982.",
+    price: "459 PLN",
+    sizes: [["40","25.5"],["41","26.5"],["42","27"],["43","28"]],
+    headers:["EU","Wkładka (cm)"]
+  },
+  "Bluza z kapturem": {
+    desc: "Wygodna bluza sportowa Nike z kapturem.",
+    price: "199 PLN",
+    sizes: [["S","88–94"],["M","95–102"],["L","103–110"],["XL","111–118"]],
+    headers:["Rozmiar","Obwód klatki (cm)"]
+  },
+  "Spodnie sportowe": {
+    desc: "Spodnie Nike – idealne na trening i lifestyle.",
+    price: "149 PLN",
+    sizes: [["S","76–82"],["M","83–90"],["L","91–98"],["XL","99–106"]],
+    headers:["Rozmiar","Obwód pasa (cm)"]
+  },
+  "T-shirt Nike": {
+    desc: "Koszulka Nike Dri-FIT odprowadzająca wilgoć.",
+    price: "99 PLN",
+    sizes: [["S","88–94"],["M","95–102"],["L","103–110"],["XL","111–118"]],
+    headers:["Rozmiar","Obwód klatki (cm)"]
+  },
+  "Czapka Nike": {
+    desc: "Czapka Nike – lekka, stylowa, z daszkiem.",
+    price: "59 PLN",
+    sizes: [["Uni","55–60"]],
+    headers:["Rozmiar","Obwód głowy (cm)"]
+  }
+};
+
+// pobieramy nazwę produktu z adresu URL
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name");
+const prod = products[name];
+
+if(prod){
+  document.getElementById("prodName").textContent = name;
+  document.getElementById("prodDesc").textContent = prod.desc;
+  document.getElementById("prodPrice").textContent = prod.price;
+  
+  let table = "<tr>";
+  prod.headers.forEach(h=> table += `<th>${h}</th>`);
+  table += "</tr>";
+  prod.sizes.forEach(row=>{
+    table += "<tr>" + row.map(c=>`<td>${c}</td>`).join("") + "</tr>";
+  });
+  document.getElementById("sizeTable").innerHTML = table;
+} else {
+  document.querySelector(".container").innerHTML = "<h2>Produkt nie znaleziony</h2>";
+}
+</script>
+</body>
+</html>
